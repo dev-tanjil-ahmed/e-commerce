@@ -1,138 +1,30 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login | Naraz</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+{% extends 'Base/base.html' %}
 
-        body {
-            background-color: #f4f6f9;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-        }
+{% block content %}
+    
+<div class="login-container">
+<div class="brand-logo">Naraz</div>
+<h1>Please login now!</h1>
 
-        .login-container {
-            background-color: #ffffff;
-            width: 100%;
-            max-width: 400px;
-            padding: 35px 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-        }
-
-        .brand-logo {
-            text-align: center;
-            font-size: 28px;
-            font-weight: bold;
-            color: #f85606; /* Naraz accent orange */
-            margin-bottom: 8px;
-            letter-spacing: 1px;
-        }
-
-        h1 {
-            text-align: center;
-            font-size: 18px;
-            color: #333333;
-            font-weight: 500;
-            margin-bottom: 25px;
-        }
-
-        .form-group {
-            margin-bottom: 18px;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 14px;
-            color: #555555;
-            margin-bottom: 6px;
-        }
-
-        .form-group input {
-            width: 100%;
-            padding: 11px 14px;
-            border: 1px solid #cccccc;
-            border-radius: 6px;
-            font-size: 15px;
-            transition: border-color 0.2s;
-        }
-
-        .form-group input:focus {
-            outline: none;
-            border-color: #f85606;
-        }
-
-        .btn-login {
-            width: 100%;
-            padding: 12px;
-            background-color: #f85606;
-            color: #ffffff;
-            border: none;
-            border-radius: 6px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            margin-top: 5px;
-            transition: background-color 0.2s;
-        }
-
-        .btn-login:hover {
-            background-color: #d94800;
-        }
-
-        .extra-links {
-            text-align: center;
-            margin-top: 18px;
-            font-size: 14px;
-            color: #666666;
-        }
-
-        .extra-links a {
-            color: #f85606;
-            text-decoration: none;
-            font-weight: 500;
-        }
-
-        .extra-links a:hover {
-            text-decoration: underline;
-        }
-    </style>
-</head>
-<body>
-
-    <div class="login-container">
-        <div class="brand-logo">Naraz</div>
-        <h1>Please login now!</h1>
-
-        <form method="POST" action="">
-            {% csrf_token %}
-            
-            <div class="form-group">
-                <label for="username">Username or Email</label>
-                <input type="text" id="username" name="username" placeholder="Enter your username" required>
-            </div>
-
-            <div class="form-group">
-                <label for="password">Password</label>
-                <input type="password" id="password" name="password" placeholder="Enter your password" required>
-            </div>
-
-            <button type="submit" class="btn-login">Login</button>
-        </form>
-
-        <div class="extra-links">
-            Don't have an account? <a href="{% url 'signup' %}">Sign Up</a>
-        </div>
+<form method="POST" action="">
+    {% csrf_token %}
+    
+    <div class="form-group">
+        <label for="username">Username or Email</label>
+        <input type="text" id="username" name="username" placeholder="Enter your username" required>
     </div>
 
-</body>
-</html>
+    <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Enter your password" required>
+    </div>
+
+    <button type="submit" class="btn-login">Login</button>
+</form>
+
+<div class="extra-links">
+    Don't have an account? <a href="{% url 'signup' %}">Sign Up</a>
+</div>
+</div>
+    
+{% endblock %}
