@@ -1,0 +1,17 @@
+# Virtual Environment
+venv/
+env/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Django Database
+db.sqlite3
+
+# Media
+media/
+
+# Environment variables
+.env
