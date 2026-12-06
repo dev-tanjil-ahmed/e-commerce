@@ -104,4 +104,8 @@ db.sqlite3
 🚧 Under Development
 More e-commerce features and improvements will be added as development continues.
 ---
+<<<<<<< HEAD
 ⭐ Thank you for visiting **Naraz.com**!
+=======
+⭐ Thank you for visiting **Naraz.com**!
+>>>>>>> 95336783ced3bda00dba4d68bda46119858fdf81
