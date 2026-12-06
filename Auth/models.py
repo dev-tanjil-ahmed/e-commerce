@@ -10,9 +10,10 @@ class Login(models.Model):
         return self.username
 
 class Signup(models.Model):
+    first_name = models.CharField(max_length=30, null=True, blank= True)
+    last_name = models.CharField(max_length=30, null=True, blank= True)
     username = models.CharField(max_length=30, unique= True)
     email = models.EmailField(max_length=30, unique= True)
-    image = models.ImageField(upload_to='Auth/',)
     pass1 = models.CharField(max_length=50)
     pass2 = models.CharField(max_length=50)
     def __str__(self):
@@ -24,3 +25,4 @@ class Profile(models.Model):
     is_verified = models.BooleanField(default=False)
     def __str__(self):
         return self.user.username
+    

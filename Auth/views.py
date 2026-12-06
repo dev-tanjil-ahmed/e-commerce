@@ -14,9 +14,7 @@ def login(request):
 
 
 def signup(request):
-
     if request.method == 'POST':
-
         f_name = request.POST.get('first_name')
         l_name = request.POST.get('last_name')
         username = request.POST.get('username')
@@ -46,6 +44,8 @@ def signup(request):
 
         # Generate OTP
         otp = random.randint(111111, 999999)
+        print(otp)
+
 
         # Create inactive user
         user = User.objects.create_user(
@@ -56,14 +56,14 @@ def signup(request):
             password=pass1,
             is_active=False
         )
+        user.save()
 
         # Create Profile
         profile = Profile.objects.create(
             user=user,
             otp=otp
         )
-        print(profile)
-        print(otp)
+        profile.save()
 
         # Send OTP Email
         send_mail(
@@ -76,7 +76,7 @@ def signup(request):
             Your OTP verification code is: {otp}
 
             This OTP will expire in 5 minutes.
-            
+
             Thank you.
             Naraz Team
             ''',
@@ -90,16 +90,13 @@ def signup(request):
 
 def verify_otp(request):
     if request.method == 'POST':
-        otp = request.POST.get('otp')
-        user_id = request.session.get('otp_user_id')
+        pro_otp = request.POST.get('otp')
+        print(pro_otp)
 
-        # Check OTP
-        if otp != otp:
-            return redirect('verify_otp')
-
-        user = User.objects.get(id=user_id, is_active=False)
-        user.is_active = True
-        user.save()
-        return redirect('login')
+        user = User.objects.get(otp = pro_otp)
+        if user :
+            user.is_active = True
+            user.save()
+            return redirect('login')
     
     return render(request, 'Auth/otp_verification.html')
