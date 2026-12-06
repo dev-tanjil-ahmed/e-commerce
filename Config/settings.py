@@ -84,15 +84,8 @@ WSGI_APPLICATION = 'Config.wsgi.application'
 # }
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'exam_preparation',
-        'USER': 'root',
-        'PASSWORD': 'Tanjil@732196',
-        'HOST': 'localhost',   # Or '127.0.0.1'
-        'PORT': '3306',        # Default MySQL port
-        'OPTIONS': {
-            'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
-        },
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
 

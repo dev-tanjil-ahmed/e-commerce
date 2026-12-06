@@ -1,33 +1,105 @@
+
 from django.shortcuts import render, redirect
 from django.contrib.auth import get_user_model
 from django.core.mail import send_mail
 from django.conf import settings
-from django.http import HttpResponse
-from .models import Login, Signup
+from django.contrib.auth import login
 import random
-
-# Create your views here.
+from . models import Profile
+from django.contrib import messages
 User = get_user_model()
 
 def login(request):
-    # if request.method == 'POST':
-    #     username = request.POST.get('username')
-    #     password = request.POST.get('password')
-    #     log = Login.objects.create(username = username, password = password)
-    #     log.save()
     return render(request, 'Auth/login.html')
 
+
 def signup(request):
+
     if request.method == 'POST':
+
+        f_name = request.POST.get('first_name')
+        l_name = request.POST.get('last_name')
         username = request.POST.get('username')
         email = request.POST.get('email')
-        image = request.FILES.get('image')
-        pass1 = request.POST.get('password1')
-        pass2 = request.POST.get('password2')
+        pass1 = request.POST.get('password')
+        pass2 = request.POST.get('c_password')
 
-        otp = random.randint(111111,999999)
+        # Check empty fields
+        if not all([f_name, l_name, username, email, pass1, pass2]):
+            messages.error(request, 'All fields are required.')
+            return redirect('signup')
 
+        # Check password
+        if pass1 != pass2:
+            messages.error(request, 'Password does not match.')
+            return redirect('signup')
+
+        # Check username
+        if User.objects.filter(username=username).exists():
+            messages.error(request, 'Username already exists.')
+            return redirect('signup')
+
+        # Check email
+        if User.objects.filter(email=email).exists():
+            messages.error(request, 'Email already exists.')
+            return redirect('signup')
+
+        # Generate OTP
+        otp = random.randint(111111, 999999)
+
+        # Create inactive user
+        user = User.objects.create_user(
+            username=username,
+            first_name=f_name,
+            last_name=l_name,
+            email=email,
+            password=pass1,
+            is_active=False
+        )
+
+        # Create Profile
+        profile = Profile.objects.create(
+            user=user,
+            otp=otp
+        )
+        print(profile)
+        print(otp)
+
+        # Send OTP Email
+        send_mail(
+            subject='Naraz - Email Verification OTP',
+            message=f'''
+            Hello {username},
+
+            Welcome to Naraz E-commerce.
+
+            Your OTP verification code is: {otp}
+
+            This OTP will expire in 5 minutes.
+            
+            Thank you.
+            Naraz Team
+            ''',
+            from_email=settings.DEFAULT_FROM_EMAIL,
+            recipient_list=[email],
+            fail_silently=False,
+        )
+        return redirect('verify_otp')
     return render(request, 'Auth/signup.html')
 
 
+def verify_otp(request):
+    if request.method == 'POST':
+        otp = request.POST.get('otp')
+        user_id = request.session.get('otp_user_id')
 
+        # Check OTP
+        if otp != otp:
+            return redirect('verify_otp')
+
+        user = User.objects.get(id=user_id, is_active=False)
+        user.is_active = True
+        user.save()
+        return redirect('login')
+    
+    return render(request, 'Auth/otp_verification.html')
