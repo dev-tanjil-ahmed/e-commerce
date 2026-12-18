@@ -9,6 +9,13 @@
 <!-- enctype="multipart/form-data" is required for file uploads -->
 <form method="POST" action="">
     {% csrf_token %}
+        {% if messages %}
+        {% for message in messages %}
+            <p style="color:red; text-align:center; margin-bottom:10px;">
+                {{ message }}
+            </p>
+        {% endfor %}
+        {% endif %}
     
     <div class="form-group">
         <label for="first_name">First Name</label>

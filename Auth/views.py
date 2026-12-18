@@ -1,6 +1,6 @@
 
 from django.shortcuts import render, redirect
-from django.contrib.auth import get_user_model
+from django.contrib.auth import authenticate, get_user_model, login as auth_login
 from django.core.mail import send_mail
 from django.conf import settings
 from django.contrib.auth import login
@@ -10,6 +10,24 @@ from django.contrib import messages
 User = get_user_model()
 
 def login(request):
+    if request.method == 'POST':
+        username = request.POST.get('username')
+        password = request.POST.get('password')
+
+        # Check empty fields
+        if not all([username, password]):
+            messages.error(request, 'All fields are required.')
+            return redirect('login')
+
+        # Authenticate user
+        user = authenticate(request, username=username, password=password)
+        if user is not None:
+            messages.success(request, 'Login successful')
+            auth_login(request, user)
+            return redirect('Dashboard')  # Redirect to home page after successful login
+        else:
+            messages.error(request, 'Invalid username or password.')
+            return redirect('login')
     return render(request, 'Auth/login.html')
 
 
@@ -54,7 +72,7 @@ def signup(request):
             last_name=l_name,
             email=email,
             password=pass1,
-            is_active=False
+            is_active=True
         )
         user.save()
 
@@ -93,9 +111,9 @@ def verify_otp(request):
         pro_otp = request.POST.get('otp')
         print(pro_otp)
 
-        user = User.objects.get(otp = pro_otp)
+        user = Profile.objects.get(otp = pro_otp)
         if user :
-            user.is_active = True
+            user.is_verified = True
             user.save()
             return redirect('login')
     
